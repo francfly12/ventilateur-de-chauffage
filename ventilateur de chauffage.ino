@@ -10,6 +10,9 @@
  - modifier les valeurs de temperature mini pour 25 degres  <--- fait
  - ajouté securité high temp ; si T2 superieur a 60 degres, 80 degres, etc... et en manuel aussi  <--- fait
  - creer un fonctionnement correct de sortie de veille sans alterer les entrées   <--- fait
+Version 16: alarme sonore sur T2 : 1 bip/3s si T2>70, 2 bips/2s si T2>80, 3 bips/1s si T2>90,
+- priorite au seuil le plus haut, arret des bips seulement si T2 redescend sous 70
+- aucun son hors alarme (DAC remis a 0 apres chaque bip), voir alarme.ino
 Version 14: corriger bugs mineurs:
  - corriger partie securite high temp  <--- fait
  - affichage rouge high temp   <--- fait
@@ -155,6 +158,8 @@ void loop() {
       if (T2 > 70)      {Puissance = max(Puissance, 1);}   // minimum de ventilation par securite, meme en manuel
       if (T2 > 80)      {Puissance = max(Puissance, 2);}   // minimum de ventilation par securite, meme en manuel
       if (T2 > 85)      {Puissance = max(Puissance, 3);}   // minimum de ventilation par securite, meme en manuel
+ // ALARME SONORE T2 : bips si T2 > 70/80/90 degres, voir alarme.ino
+      gestionAlarmeT2 ();
  // ORDRE DE PUISSANCE
    if (Puissance == 0) {dimmer.setPower(0); } //  OFF
    if (Puissance == 1) {dimmer.setPower(24); } //  LOW
