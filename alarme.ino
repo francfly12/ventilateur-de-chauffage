@@ -1,7 +1,7 @@
-// A faire a chaque boucle : gestion de l alarme sonore de surchauffe T2
-// T2 > 70 : 1 bip toutes les 3 s ; T2 > 80 : 2 bips brefs toutes les 2 s ; T2 > 90 : 3 bips brefs toutes les 1 s
+// A faire a chaque boucle : gestion de l alarme sonore de surchauffe Temp2
+// Temp2 > 70 : 1 bip toutes les 3 s ; Temp2 > 80 : 2 bips brefs toutes les 2 s ; Temp2 > 90 : 3 bips brefs toutes les 1 s
 // Priorite au seuil le plus haut. Pas de moyen d arreter les bips,
-// arret uniquement quand T2 redescend sous 70 degres.
+// arret uniquement quand Temp2 redescend sous 70 degres.
 // Non bloquant : aucun delay(), l affichage et les boutons continuent.
 // Le haut-parleur n est touche QUE pendant un bip ; apres chaque bip le DAC
 // est remis a 0 (M5.Speaker.write(0)) : aucun gresillement hors alarme.
@@ -18,10 +18,10 @@ void gestionAlarmeT2 () {
 
   // 1) determination du niveau, priorite au seuil le plus haut
   int niveau;
-  if      (T2 > 90) niveau = 3;
-  else if (T2 > 80) niveau = 2;
-  else if (T2 > 70) niveau = 1;
-  else              niveau = 0;   // T2 <= 70 : silence
+  if      (Temp2 > 90) niveau = 3;
+  else if (Temp2 > 80) niveau = 2;
+  else if (Temp2 > 70) niveau = 1;
+  else              niveau = 0;   // Temp2 <= 70 : silence
 
   if (niveau == 0) {
     if (bipOn) {                       // fin propre du dernier bip entame

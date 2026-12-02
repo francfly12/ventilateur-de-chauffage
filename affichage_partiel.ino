@@ -1,12 +1,12 @@
 void affichage_partiel ()
 {
-  // les variables sont : Tset,T1,T2,auto_,Puissance,auto_
+  // les variables sont : Tset,Temp1,Temp2,auto_,Puissance,auto_
   // pas d'affichage si les variables n ont pas changé :
-  if (!(oldTset!=Tset || oldT1!=T1 || oldT2!=T2 || oldPuissance!=Puissance || oldauto_!= auto_ )) {return;}
+  if (!(oldTset!=Tset || oldT1!=Temp1 || oldT2!=Temp2 || oldPuissance!=Puissance || oldauto_!= auto_ )) {return;}
   else {
     oldTset = Tset ;
-    oldT1 = T1 ;
-    oldT2 = T2 ;
+    oldT1 = Temp1 ;
+    oldT2 = Temp2 ;
     oldPuissance = Puissance;
     oldauto_ = auto_;
   }
@@ -82,8 +82,8 @@ if (auto_==true) {
     M5.Lcd.println(T1int);
     M5.Lcd.fillRect (258, 128, 55, 35,0x7800);  // background texte en  0x7800
     M5.Lcd.setTextColor(GREEN);
-    if (T2 >= 70) {M5.Lcd.setTextColor(ORANGE);} ;
-    if (T2 >= 75) {M5.Lcd.setTextColor(RED);} ;
+    if (Temp2 >= 70) {M5.Lcd.setTextColor(ORANGE);} ;
+    if (Temp2 >= 75) {M5.Lcd.setTextColor(RED);} ;
     M5.Lcd.setCursor(265,138); 
     M5.Lcd.println(T2int);  
     M5.Lcd.setTextSize(2);  

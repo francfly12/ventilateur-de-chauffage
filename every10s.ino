@@ -13,10 +13,10 @@ void Every10s ()
   if (tempCelsius2 < 10) {tempCelsius2= oldTemp2;} ; // mis là car il existe une anomalie, le capteur transmet parfois -127
   
   // Filtrage valeur
-  T1 = T1 +((tempCelsius1-T1)/6);   // filtre sur une minute environ : 6x10sec
-  T2 = T2 +((tempCelsius2-T2)/6);
-  T1int = abs(T1);   // T1int utilisé pour l'affichage
-  T2int = abs(T2);   // idem T2int
+  Temp1 = Temp1 +((tempCelsius1-Temp1)/6);   // filtre sur une minute environ : 6x10sec
+  Temp2 = Temp2 +((tempCelsius2-Temp2)/6);
+  T1int = abs(Temp1);   // T1int utilisé pour l'affichage
+  T2int = abs(Temp2);   // idem T2int
 //    // POUR AFFICHAGE EVENTUEL 
 
 #ifdef DEBUG
@@ -26,11 +26,11 @@ void Every10s ()
   Serial.print("   TempCelsius2 :  ");
   Serial.print(tempCelsius2);    // print the temperature in Celsius
   Serial.println("°C");  
-  Serial.print("          T1 :  ");
-  Serial.print(T1);    // print the temperature in Celsius
+  Serial.print("          Temp1 :  ");
+  Serial.print(Temp1);    // print the temperature in Celsius
   Serial.print("°C");
-  Serial.print("             T2 :  ");
-  Serial.print(T2);    // print the temperature in Celsius
+  Serial.print("             Temp2 :  ");
+  Serial.print(Temp2);    // print the temperature in Celsius
   Serial.print(" oldT2 :  ");
   Serial.print(oldT2);    //
   Serial.println("°C"); 

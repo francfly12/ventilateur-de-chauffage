@@ -4,22 +4,22 @@
  ***********
  Version 13 : premiere version fonctionelle
  modif du 14/12/23 : a faire
- - supprimer la lecture de T1 si on a la valeur -12   <--- fait
+ - supprimer la lecture de Temp1 si on a la valeur -12   <--- fait
  - corrigé ecran et supprimé boite grise externe      <--- fait
  - reduire la tempo de filtrage                     <--- fait, passe a 6 secondes
  - modifier les valeurs de temperature mini pour 25 degres  <--- fait
- - ajouté securité high temp ; si T2 superieur a 60 degres, 80 degres, etc... et en manuel aussi  <--- fait
+ - ajouté securité high temp ; si Temp2 superieur a 60 degres, 80 degres, etc... et en manuel aussi  <--- fait
  - creer un fonctionnement correct de sortie de veille sans alterer les entrées   <--- fait
-Version 16: alarme sonore sur T2 : 1 bip/3s si T2>70, 2 bips/2s si T2>80, 3 bips/1s si T2>90,
-- priorite au seuil le plus haut, arret des bips seulement si T2 redescend sous 70
+Version 16: alarme sonore sur Temp2 : 1 bip/3s si Temp2>70, 2 bips/2s si Temp2>80, 3 bips/1s si Temp2>90,
+- priorite au seuil le plus haut, arret des bips seulement si Temp2 redescend sous 70
 - aucun son hors alarme (DAC remis a 0 apres chaque bip), voir alarme.ino
 Version 14: corriger bugs mineurs:
  - corriger partie securite high temp  <--- fait
  - affichage rouge high temp   <--- fait
  - corriger bug mineur reset   <--- fait
- - corriger affichage T2 coté droit  <--- fait
+ - corriger affichage Temp2 coté droit  <--- fait
  - introduire if DEF debug   <--- fait
- - filtrer erreur lecture T2 -127
+ - filtrer erreur lecture Temp2 -127
 
  */
 // #define DEBUG 1   // pour utiliser les fonctions print du debugging, sinon le commenter //
@@ -29,8 +29,8 @@ Version 14: corriger bugs mineurs:
 #include <DallasTemperature.h>  // pour DS18B20
 #include <RBDdimmer.h>//  Pour le circuit de commande a triac
 
-const int SENSOR_1_PIN = 19 ; // M5stack pin connected to DS18B20 sensor 1 data pin , temp chambre, "T1"
-const int SENSOR_2_PIN = 22 ; // M5stack pin connected to DS18B20 sensor 2 data pin , temp coté insert, "T2"
+const int SENSOR_1_PIN = 19 ; // M5stack pin connected to DS18B20 sensor 1 data pin , temp chambre, "Temp1"
+const int SENSOR_2_PIN = 22 ; // M5stack pin connected to DS18B20 sensor 2 data pin , temp coté insert, "Temp2"
 
 OneWire oneWire1(SENSOR_1_PIN);         // setup a oneWire instance
 OneWire oneWire2(SENSOR_2_PIN);         // setup another oneWire instance
@@ -38,19 +38,19 @@ OneWire oneWire2(SENSOR_2_PIN);         // setup another oneWire instance
 DallasTemperature tempSensor1(&oneWire1); // pass oneWire to DallasTemperature library
 DallasTemperature tempSensor2(&oneWire2); // pass oneWire to DallasTemperature library
 
-float T1 = 19;    // temperature in Celsius 1, filtrée sur 10 secondes ; coté chambre
+float Temp1 = 19;    // temperature in Celsius 1, filtrée sur 10 secondes ; coté chambre
 float oldT1 = 19;
-float T2 = 21;    // temperature in Celsius 2, filtrée sur 10 secondes ; coté cheminée
+float Temp2 = 21;    // temperature in Celsius 2, filtrée sur 10 secondes ; coté cheminée
 float oldT2 = 21;
-float Demande  ;   //  = Tset - T2
+float Demande  ;   //  = Tset - Temp2
 float tempCelsius1;    // temperature in Celsius 1
 float oldTemp1 ,  oldTemp2 ;       // ancienne valeur de tempCelsius1 et 2
 float tempCelsius2;    // temperature in Celsius 2
-float DeltaT;       // Différence entre T1 et T2
+float DeltaT;       // Différence entre Temp1 et Temp2
 float Tset = 18 ;        // Temperature Set, float value;  18 sera la temperature de depart
 
-int T1int = 19;   // C est l integer de T1
-int T2int = 21;   //C est l integer de T2
+int T1int = 19;   // C est l integer de Temp1
+int T2int = 21;   //C est l integer de Temp2
 int Tsetint = 20;    // set temperature, integer for display
 int oldTset = 20 ;
 int Puissance = 0 ; // puissance moteur 0=OFF 1=LOW , 2=MED , 3=MAX 
@@ -81,8 +81,8 @@ void setup() {
 #ifdef DEBUG  Serial.begin(115200); // initialize serial
   Serial.println("Demarrage...");
 #endif
-  tempSensor1.begin();    // initialize sensor T1
-  tempSensor2.begin();    // initialize sensor T2
+  tempSensor1.begin();    // initialize sensor Temp1
+  tempSensor2.begin();    // initialize sensor Temp2
   dimmer.begin(NORMAL_MODE, ON); //dimmer initialisation: name.begin(MODE, STATE) 
 
   // COMPTAGE DU TEMPS
@@ -91,9 +91,9 @@ void setup() {
   
    // INITIALISATION DU FILTRE DE TEMPERATURE :
   tempSensor1.requestTemperatures();             // send the command to get temperature 1
-  T1 = tempSensor1.getTempCByIndex(0);  // read temperature in Celsius
+  Temp1 = tempSensor1.getTempCByIndex(0);  // read temperature in Celsius
   tempSensor2.requestTemperatures();             // send the command to get temperature 2
-  T2 = tempSensor2.getTempCByIndex(0);  // read temperature in Celsius
+  Temp2 = tempSensor2.getTempCByIndex(0);  // read temperature in Celsius
 
  //  AFFICHAGE COMPLET
     affichage ();  // voir tab affichage 
@@ -155,10 +155,10 @@ void loop() {
     choix () ;    // prog de choix et retour
         }  // fin si
   // SECURITE HIGH TEMP 
-      if (T2 > 70)      {Puissance = max(Puissance, 1);}   // minimum de ventilation par securite, meme en manuel
-      if (T2 > 80)      {Puissance = max(Puissance, 2);}   // minimum de ventilation par securite, meme en manuel
-      if (T2 > 85)      {Puissance = max(Puissance, 3);}   // minimum de ventilation par securite, meme en manuel
- // ALARME SONORE T2 : bips si T2 > 70/80/90 degres, voir alarme.ino
+      if (Temp2 > 70)      {Puissance = max(Puissance, 1);}   // minimum de ventilation par securite, meme en manuel
+      if (Temp2 > 80)      {Puissance = max(Puissance, 2);}   // minimum de ventilation par securite, meme en manuel
+      if (Temp2 > 85)      {Puissance = max(Puissance, 3);}   // minimum de ventilation par securite, meme en manuel
+ // ALARME SONORE Temp2 : bips si Temp2 > 70/80/90 degres, voir alarme.ino
       gestionAlarmeT2 ();
  // ORDRE DE PUISSANCE
    if (Puissance == 0) {dimmer.setPower(0); } //  OFF
@@ -168,11 +168,11 @@ void loop() {
 
 }  // end loop
 void choix () {
-  Demande = (Tset - T1);   // DEMANDE
-     DeltaT = T2 - T1;   // DELTA T2 - T1
+  Demande = (Tset - Temp1);   // DEMANDE
+     DeltaT = Temp2 - Temp1;   // DELTA Temp2 - Temp1
        Puissance = 0 ;   // dans tous les cas
-     if (T1 > Tset) {Puissance = 0 ; return ;} ;                //  demande inférieure a temperature actuelle
-     if (T2 < 20)   {Puissance = 0 ; return ;} ;                //  cheminée trop froide  
+     if (Temp1 > Tset) {Puissance = 0 ; return ;} ;                //  demande inférieure a temperature actuelle
+     if (Temp2 < 20)   {Puissance = 0 ; return ;} ;                //  cheminée trop froide  
      if (Demande > 3 && DeltaT > 20 ) {Puissance = 3 ; return ;} ;   //  demande plus de trois degres et delta T plus de 10 degres
      if (Demande > 3 && DeltaT > 10 ) {Puissance = 2 ; return ; } ;   //  demande plus de trois degres et delta T plus de 5 degres
      if (Demande > 2 && DeltaT > 10 ) {Puissance = 2 ; return ;} ;  //   demande plus de trois degres et delta T faible   
