@@ -18,9 +18,9 @@ void gestionAlarmeT2 () {
 
   // 1) determination du niveau, priorite au seuil le plus haut
   int niveau;
-  if      (Temp2 > 90) niveau = 3;
-  else if (Temp2 > 80) niveau = 2;
-  else if (Temp2 > 70) niveau = 1;
+  if      (Temp2 > 90) {niveau = 3; M5.Speaker.setVolume(11);}   // tres fort
+  else if (Temp2 > 80) {niveau = 2; M5.Speaker.setVolume(6);}    // moyen
+  else if (Temp2 > 70) {niveau = 1; M5.Speaker.setVolume(3);}    // faible
   else              niveau = 0;   // Temp2 <= 70 : silence
 
   if (niveau == 0) {
