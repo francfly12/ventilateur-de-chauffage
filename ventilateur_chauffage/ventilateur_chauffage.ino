@@ -76,7 +76,7 @@ void setup() {
 
   M5.begin();        // Init M5Core    // 
   M5.Speaker.begin();
-  M5.Speaker.write(0);   // met la sortie DAC à 0, coupe le bruit
+  M5.Speaker.mute();   // coupe le son sans basculer la broche en mode DAC (incompatible avec tone() en biblio 0.3.x)
 // couper le haut-parleur, supprime le grésillement
 #ifdef DEBUG  Serial.begin(115200); // initialize serial
   Serial.println("Demarrage...");

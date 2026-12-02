@@ -25,7 +25,7 @@ void gestionAlarmeT2 () {
 
   if (niveau == 0) {
     if (bipOn) {                       // fin propre du dernier bip entame
-      M5.Speaker.write(0);             // DAC a 0 = zero gresillement
+      M5.Speaker.mute();                // sortie PWM a 0 = zero gresillement, reste compatible tone()
       bipOn = false;
     }
     return;                            // hors alarme : on ne touche pas au speaker
@@ -48,7 +48,7 @@ void gestionAlarmeT2 () {
     M5.Speaker.tone(2400);                              // debut du bip
     bipOn = true;
   } else if (!doitBiper && bipOn) {
-    M5.Speaker.write(0);                                // fin du bip, DAC remis a 0
+    M5.Speaker.mute();                               // fin du bip, sortie remise a 0
     bipOn = false;
   }
 }
