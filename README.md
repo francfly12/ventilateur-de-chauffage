@@ -34,6 +34,13 @@ It is important to use a metallic fan. Any plastic model would melt in this loca
 
 It is also important to have a good damping installation to avoid noise and vibrations. THis is a reason for the 3 speeds which have been adjusted to my model to minimize harmonics and noise.
 
+Alarm:
+A new function; high temp alarm is added to the project.
+If temp > 70 C,  a bip sounds every 3 seconds
+If temp > 80 C, two bips, louder
+If temp > 90 C, 3 bips repetitve, very loud
+
+
 ![Vue de face](photos/1000039725.jpg)
 These speeds can be adjusted in the software.
 
