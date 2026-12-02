@@ -76,6 +76,7 @@ void setup() {
 
   M5.begin();        // Init M5Core    // 
   M5.Speaker.begin();
+  M5.Speaker.setVolume(11);   // volume au maximum (0 a 11, defaut tres bas)
   M5.Speaker.mute();   // coupe le son sans basculer la broche en mode DAC (incompatible avec tone() en biblio 0.3.x)
 // couper le haut-parleur, supprime le grésillement
 #ifdef DEBUG  Serial.begin(115200); // initialize serial
